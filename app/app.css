@@ -1,15 +1,249 @@
 @import "tailwindcss";
 
-@theme {
+:root {
+  color-scheme: light;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bg: #f3efe7;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-border: rgba(27, 24, 20, 0.12);
+  --text: #1f1a17;
+  --muted: #6a5f57;
+  --accent: #1f5f73;
+  --accent-strong: #134252;
+  --shadow: 0 20px 60px rgba(47, 31, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  min-height: 100%;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(31, 95, 115, 0.16), transparent 32%),
+    radial-gradient(circle at right 20%, rgba(186, 112, 63, 0.12), transparent 24%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(31, 95, 115, 0.28);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.site-kicker,
+.section-label {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.site-title,
+.page-intro h2,
+.post-detail h2,
+.error-panel h1 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+.site-title {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.nav-link,
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-link {
+  background: rgba(31, 95, 115, 0.1);
+  color: var(--accent-strong);
+}
+
+.nav-link:hover {
+  background: rgba(31, 95, 115, 0.16);
+}
+
+.site-main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-panel,
+.error-panel {
+  padding: 1.65rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.page-intro {
+  max-width: 60ch;
+  margin-bottom: 1.4rem;
+}
+
+.page-intro p,
+.post-detail p,
+.error-panel p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.post-card {
+  border: 1px solid rgba(31, 95, 115, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.post-link {
+  display: block;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.post-link:hover {
+  color: var(--accent-strong);
+}
+
+.post-link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px rgba(31, 95, 115, 0.22);
+  border-radius: inherit;
+}
+
+.post-detail {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.action-button {
+  width: fit-content;
+  border-color: rgba(31, 95, 115, 0.18);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background: var(--accent-strong);
+}
+
+.error-stack {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 960px) {
+  .site-header {
+    padding: 1.4rem 1.75rem;
+  }
+
+  .page-panel,
+  .error-panel {
+    padding: 1.85rem;
+  }
+
+  .post-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .post-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 1rem, 1040px);
+    padding-top: 0.75rem;
+  }
+
+  .site-header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .page-panel,
+  .error-panel,
+  .site-header {
+    border-radius: 20px;
+    padding: 1.1rem;
   }
 }
